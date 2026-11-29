@@ -4,6 +4,6 @@
   NEVER put a Supabase secret/service-role key in this file.
 */
 window.HOECHST_CONFIG = {
-  SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  SUPABASE_URL: "https://qmftvpgsreaofwlexcvh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Du15t9HZ1CkM9CvNGBE8tw_7KjPUIxD"
 };

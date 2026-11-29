@@ -1,125 +1,649 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0085CA">
+
   <title>Hoechst Pakistan | Utilities Intelligence</title>
+
   <link rel="icon" href="hoechst-logo.png">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Existing dependencies -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="config.js"></script>
   <script defer src="app.js"></script>
+
+  <!-- Branding and heading improvements -->
+  <style>
+    :root {
+      --hoechst-blue: #0085CA;
+      --heading-dark: #172B46;
+      --text-muted: #71849D;
+    }
+
+    /* --------------------------------
+       SIDEBAR BRANDING
+    -------------------------------- */
+
+    .sidebar .brand {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 17px !important;
+
+      width: 100%;
+      min-height: 155px;
+      padding: 28px 25px !important;
+      box-sizing: border-box;
+    }
+
+    .sidebar .brand img {
+      display: block !important;
+
+      width: 174px !important;
+      max-width: 174px !important;
+      height: auto !important;
+      max-height: 75px !important;
+
+      object-fit: contain !important;
+      object-position: left center !important;
+      flex-shrink: 0;
+    }
+
+    .sidebar .brand span {
+      display: block !important;
+      flex-shrink: 0;
+
+      padding-left: 15px;
+      border-left: 1px solid #DCE5ED;
+
+      color: #253B56;
+      font-size: 11px !important;
+      font-weight: 500;
+      line-height: 1.7 !important;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+    }
+
+    .sidebar .brand span b {
+      color: var(--hoechst-blue);
+      font-weight: 700;
+    }
+
+    /* --------------------------------
+       MAIN HEADER
+    -------------------------------- */
+
+    .main .topbar {
+      display: flex;
+      align-items: center !important;
+      justify-content: space-between;
+      gap: 30px;
+
+      padding-top: 38px !important;
+      padding-bottom: 32px !important;
+    }
+
+    .main .topbar > div:first-child {
+      min-width: 0;
+    }
+
+    .main .topbar .eyebrow {
+      margin-bottom: 12px !important;
+
+      color: #8194AA;
+      font-size: 12px !important;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .main .topbar h1 {
+      margin: 0 !important;
+
+      color: var(--heading-dark);
+      font-size: clamp(34px, 3vw, 44px) !important;
+      font-weight: 750 !important;
+      line-height: 1.12 !important;
+      letter-spacing: -1.5px;
+    }
+
+    .main .topbar .muted {
+      margin-top: 11px !important;
+
+      color: var(--text-muted);
+      font-size: 15px !important;
+      line-height: 1.6;
+    }
+
+    /* --------------------------------
+       CONNECTION STATUS
+    -------------------------------- */
+
+    .main .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .connection-pill {
+      white-space: nowrap;
+    }
+
+    .updated-label {
+      white-space: nowrap;
+    }
+
+    /* --------------------------------
+       SECTION HEADINGS
+    -------------------------------- */
+
+    .main .section-head {
+      margin-top: 35px;
+      align-items: flex-end;
+    }
+
+    .main .section-head h2 {
+      color: var(--heading-dark);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-top: 8px;
+    }
+
+    .main .section-head .eyebrow {
+      color: #8194AA;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+    }
+
+    /* --------------------------------
+       LOGIN LOGO
+    -------------------------------- */
+
+    .login-logo {
+      display: block;
+      width: 190px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 22px;
+    }
+
+    /* --------------------------------
+       RESPONSIVE ADJUSTMENTS
+    -------------------------------- */
+
+    @media (max-width: 1100px) {
+      .sidebar .brand {
+        gap: 10px !important;
+        padding-left: 17px !important;
+        padding-right: 12px !important;
+      }
+
+      .sidebar .brand img {
+        width: 145px !important;
+        max-width: 145px !important;
+      }
+
+      .sidebar .brand span {
+        padding-left: 10px;
+        font-size: 10px !important;
+        letter-spacing: 0.8px;
+      }
+
+      .main .topbar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar .brand {
+        min-height: 100px;
+        padding: 18px !important;
+      }
+
+      .sidebar .brand img {
+        width: 155px !important;
+        max-width: 155px !important;
+      }
+
+      .main .topbar {
+        padding-top: 25px !important;
+        padding-bottom: 22px !important;
+        gap: 18px;
+      }
+
+      .main .topbar h1 {
+        font-size: 34px !important;
+      }
+
+      .main .topbar .muted {
+        font-size: 13px !important;
+      }
+
+      .main .top-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .main .section-head {
+        margin-top: 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="login-screen">
     <div class="login-card">
-      <img src="hoechst-logo.png" class="login-logo" alt="Hoechst Pakistan">
+
+      <img
+        src="hoechst-logo.png"
+        class="login-logo"
+        alt="Hoechst Pakistan"
+      >
+
       <p class="eyebrow">FACILITY INTELLIGENCE</p>
+
       <h1>Utilities dashboard</h1>
-      <p class="muted">Sign in with your authorized plant account.</p>
+
+      <p class="muted">
+        Sign in with your authorized plant account.
+      </p>
+
       <form id="loginForm">
-        <label>Email address<input id="email" type="email" autocomplete="username" required></label>
-        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary-btn" type="submit">Sign in</button>
+
+        <label>
+          Email address
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <button class="primary-btn" type="submit">
+          Sign in
+        </button>
+
         <p id="loginError" class="error-text"></p>
+
       </form>
-      <p class="tiny muted">Access is restricted to approved dashboard users.</p>
+
+      <p class="tiny muted">
+        Access is restricted to approved dashboard users.
+      </p>
+
     </div>
   </div>
 
+
+  <!-- MAIN APPLICATION -->
   <div id="appShell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
       <div class="brand">
-        <img src="hoechst-logo.png" alt="Hoechst Pakistan">
-        <span>UTILITIES<br><b>INTELLIGENCE</b></span>
+
+        <img
+          src="hoechst-logo.png"
+          alt="Hoechst Pakistan"
+        >
+
+        <span>
+          UTILITIES<br>
+          <b>INTELLIGENCE</b>
+        </span>
+
       </div>
-      <div class="side-caption">MONITORING</div>
+
+      <div class="side-caption">
+        MONITORING
+      </div>
+
       <nav class="side-nav">
-        <button class="nav-item active" data-tab="energy"><span class="nav-icon">ϟ</span> Energy meters</button>
-        <button class="nav-item" data-tab="water"><span class="nav-icon">◉</span> Water meters</button>
-        <button class="nav-item" data-tab="gas"><span class="nav-icon">♨</span> Gas meters</button>
+
+        <button class="nav-item active" data-tab="energy">
+          <span class="nav-icon">ϟ</span>
+          Energy meters
+        </button>
+
+        <button class="nav-item" data-tab="water">
+          <span class="nav-icon">◉</span>
+          Water meters
+        </button>
+
+        <button class="nav-item" data-tab="gas">
+          <span class="nav-icon">♨</span>
+          Gas meters
+        </button>
+
       </nav>
+
       <div class="sidebar-bottom">
-        <div class="secure-note"><span class="secure-dot"></span><span>Authenticated session</span></div>
-        <button id="signOutBtn" class="signout-btn">Sign out</button>
+
+        <div class="secure-note">
+          <span class="secure-dot"></span>
+          <span>Authenticated session</span>
+        </div>
+
+        <button id="signOutBtn" class="signout-btn">
+          Sign out
+        </button>
+
       </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main">
+
+      <!-- PAGE HEADER -->
       <header class="topbar">
+
         <div>
-          <p class="eyebrow">HOECHST PAKISTAN</p>
-          <h1 id="pageTitle">Energy monitoring</h1>
-          <p class="muted" id="pageSubtitle">Transformer-level electrical performance and consumption</p>
+
+          <p class="eyebrow">
+            HOECHST PAKISTAN
+          </p>
+
+          <h1 id="pageTitle">
+            Energy monitoring
+          </h1>
+
+          <p class="muted" id="pageSubtitle">
+            Transformer-level electrical performance and consumption
+          </p>
+
         </div>
+
         <div class="top-actions">
-          <div class="connection-pill"><span class="pulse-dot"></span><span id="connectionText">Connecting</span></div>
-          <div class="updated-label">Last update <b id="lastUpdated">—</b></div>
+
+          <div class="connection-pill">
+            <span class="pulse-dot"></span>
+            <span id="connectionText">Connecting</span>
+          </div>
+
+          <div class="updated-label">
+            Last update
+            <b id="lastUpdated">—</b>
+          </div>
+
         </div>
+
       </header>
 
+
+      <!-- SUMMARY CARDS -->
       <section class="summary-strip">
+
         <div class="summary-card">
-          <span class="summary-label">ACTIVE ASSETS</span>
-          <strong id="activeAssets">0 / 3</strong>
-          <span class="summary-foot">Reporting meters</span>
+
+          <span class="summary-label">
+            ACTIVE ASSETS
+          </span>
+
+          <strong id="activeAssets">
+            0 / 3
+          </strong>
+
+          <span class="summary-foot">
+            Reporting meters
+          </span>
+
         </div>
+
+
         <div class="summary-card">
-          <span class="summary-label">TOTAL CONNECTED LOAD</span>
-          <strong id="totalLoad">— <small>kW</small></strong>
-          <span class="summary-foot">Latest available readings</span>
+
+          <span class="summary-label">
+            TOTAL CONNECTED LOAD
+          </span>
+
+          <strong id="totalLoad">
+            — <small>kW</small>
+          </strong>
+
+          <span class="summary-foot">
+            Latest available readings
+          </span>
+
         </div>
+
+
         <div class="summary-card">
-          <span class="summary-label">TODAY'S CONSUMPTION</span>
-          <strong id="todayTotal">— <small>kWh</small></strong>
-          <span class="summary-foot">Since first reading after midnight</span>
+
+          <span class="summary-label">
+            TODAY'S CONSUMPTION
+          </span>
+
+          <strong id="todayTotal">
+            — <small>kWh</small>
+          </strong>
+
+          <span class="summary-foot">
+            Since first reading after midnight
+          </span>
+
         </div>
+
+
         <div class="summary-card">
-          <span class="summary-label">MONTH-TO-DATE</span>
-          <strong id="monthTotal">— <small>kWh</small></strong>
-          <span class="summary-foot">Since first reading this month</span>
+
+          <span class="summary-label">
+            MONTH-TO-DATE
+          </span>
+
+          <strong id="monthTotal">
+            — <small>kWh</small>
+          </strong>
+
+          <span class="summary-foot">
+            Since first reading this month
+          </span>
+
         </div>
+
       </section>
 
+
+      <!-- ASSET OVERVIEW -->
       <section class="section-head">
-        <div><p class="eyebrow">ASSET OVERVIEW</p><h2 id="sectionTitle">Transformer overview</h2></div>
-        <span class="refresh-note">Auto-refresh · live updates</span>
+
+        <div>
+
+          <p class="eyebrow">
+            ASSET OVERVIEW
+          </p>
+
+          <h2 id="sectionTitle">
+            Transformer overview
+          </h2>
+
+        </div>
+
+        <span class="refresh-note">
+          Auto-refresh · live updates
+        </span>
+
       </section>
 
-      <section id="meterGrid" class="meter-grid"></section>
 
+      <!-- TRANSFORMER CARDS -->
+      <section id="meterGrid" class="meter-grid">
+      </section>
+
+
+      <!-- MEASUREMENT NOTE -->
       <section class="bottom-note">
-        <div class="note-icon">i</div>
-        <div><b>Measurement note</b><p>Live values refresh when the ESP32 updates Supabase. Historical charts use the 30-second stored samples. Daily and monthly usage are calculated from the cumulative meter totalizer using Pakistan Standard Time.</p></div>
+
+        <div class="note-icon">
+          i
+        </div>
+
+        <div>
+
+          <b>Measurement note</b>
+
+          <p>
+            Live values refresh when the ESP32 updates Supabase.
+            Historical charts use the 30-second stored samples.
+            Daily and monthly usage are calculated from the
+            cumulative meter totalizer using Pakistan Standard Time.
+          </p>
+
+        </div>
+
       </section>
+
     </main>
+
   </div>
 
-  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+
+  <!-- METER DETAILS MODAL -->
+  <div
+    id="detailModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailTitle"
+  >
+
     <div class="modal-backdrop" data-close="true"></div>
+
     <section class="modal-panel">
+
       <header class="modal-header">
-        <div><p class="eyebrow">METER DETAILS</p><h2 id="detailTitle">Transformer T1</h2><p class="muted" id="detailSubtitle">Historical performance</p></div>
-        <button id="closeModal" class="close-btn" aria-label="Close">×</button>
+
+        <div>
+
+          <p class="eyebrow">
+            METER DETAILS
+          </p>
+
+          <h2 id="detailTitle">
+            Transformer T1
+          </h2>
+
+          <p class="muted" id="detailSubtitle">
+            Historical performance
+          </p>
+
+        </div>
+
+        <button
+          id="closeModal"
+          class="close-btn"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
       </header>
+
+
       <div class="detail-controls">
-        <label>History range
+
+        <label>
+          History range
+
           <select id="historyRange">
             <option value="24">Last 24 hours</option>
             <option value="7">Last 7 days</option>
             <option value="30">Last 30 days</option>
           </select>
+
         </label>
-        <button id="reloadHistory" class="secondary-btn">Refresh history</button>
+
+        <button id="reloadHistory" class="secondary-btn">
+          Refresh history
+        </button>
+
       </div>
+
+
       <div class="detail-kpis" id="detailKpis"></div>
-      <div class="chart-card"><div class="chart-title"><b>Active load</b><span>kW</span></div><canvas id="loadChart"></canvas></div>
-      <div class="chart-card"><div class="chart-title"><b>Cumulative energy</b><span>kWh</span></div><canvas id="energyChart"></canvas></div>
-      <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Voltage</th><th>Load</th><th>PF</th><th>Totalizer</th></tr></thead><tbody id="historyRows"></tbody></table></div>
-      <p class="tiny muted">Historical data is sampled every 30 seconds. The cumulative totalizer is read directly from the meter; consumption is the difference between readings.</p>
+
+
+      <div class="chart-card">
+
+        <div class="chart-title">
+          <b>Active load</b>
+          <span>kW</span>
+        </div>
+
+        <canvas id="loadChart"></canvas>
+
+      </div>
+
+
+      <div class="chart-card">
+
+        <div class="chart-title">
+          <b>Cumulative energy</b>
+          <span>kWh</span>
+        </div>
+
+        <canvas id="energyChart"></canvas>
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Voltage</th>
+              <th>Load</th>
+              <th>PF</th>
+              <th>Totalizer</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyRows"></tbody>
+
+        </table>
+
+      </div>
+
+
+      <p class="tiny muted">
+        Historical data is sampled every 30 seconds.
+        The cumulative totalizer is read directly from the meter;
+        consumption is the difference between readings.
+      </p>
+
     </section>
+
   </div>
+
 </body>
 </html>
